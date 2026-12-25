@@ -277,10 +277,10 @@ packages:
     dependency: transitive
     description:
       name: html
-      sha256: "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699"
+      sha256: "14b94413ed6af755e3df5780fb148bb3280e2062fbe68864a9b7ca5f88bc89c8"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.7"
+    version: "0.15.8"
   http:
     dependency: "direct main"
     description:
@@ -629,20 +629,20 @@ packages:
     dependency: transitive
     description:
       path: "packages/warframe_drop_data"
-      ref: "warframe_drop_data-v0.1.11+5"
-      resolved-ref: aea233b22a889e0a77228826114442b414fa4b8d
+      ref: "warframe_drop_data-v0.1.12+6"
+      resolved-ref: "9ac21bedeeb5660620bd489a8e5182e14d7f75eb"
       url: "https://github.com/SlayerOrnstein/wfcd_dart.git"
     source: git
-    version: "0.1.11+5"
+    version: "0.1.12+6"
   warframe_worldstate_data:
     dependency: "direct main"
     description:
       path: "packages/warframe_worldstate_data"
-      ref: "warframe_worldstate_data-v0.1.8+19"
-      resolved-ref: "0d7045517f74f0ad051420f0827dead1d329ef60"
+      ref: "warframe_worldstate_data-v0.1.9+20"
+      resolved-ref: e4e99a2a87d9c9c139939c763abbbb04f041abe2
       url: "https://github.com/SlayerOrnstein/wfcd_dart.git"
     source: git
-    version: "0.1.8+19"
+    version: "0.1.9+20"
   watcher:
     dependency: transitive
     description:
@@ -687,11 +687,11 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/worldstate_models"
-      ref: "worldstate_models-v0.1.21+18"
-      resolved-ref: "0d7045517f74f0ad051420f0827dead1d329ef60"
+      ref: "worldstate_models-v0.1.23+20"
+      resolved-ref: e4e99a2a87d9c9c139939c763abbbb04f041abe2
       url: "https://github.com/SlayerOrnstein/wfcd_dart.git"
     source: git
-    version: "0.1.21+18"
+    version: "0.1.23+20"
   yaml:
     dependency: transitive
     description:
