@@ -19,6 +19,6 @@ class CetusHandler extends MessageHandler {
 
     await send(cetusMessage.topic, cetusMessage.notification);
     await send(earthMessage.topic, earthMessage.notification);
-    await cache.set(key: cetus.id, value: cetus.activation);
+    await cache.set(key: cetus.id, value: cetus.toMap(), expiry: cetus.expiry);
   }
 }

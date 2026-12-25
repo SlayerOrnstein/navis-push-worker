@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:shorebird_redis_client/shorebird_redis_client.dart';
 
 abstract class IdCache {
-  FutureOr<String?> get(String key);
+  FutureOr<Object?> get(String key);
 
-  FutureOr<void> set({required String key, required DateTime value, Duration? ttl});
+  FutureOr<void> set({required String key, required Object value, required DateTime expiry});
 }
 
 class RedisIdCache implements IdCache {
@@ -14,17 +15,12 @@ class RedisIdCache implements IdCache {
   final RedisClient _client;
 
   @override
-  Future<String?> get(String key) => _client.get(key: key);
+  Future<Object?> get(String key) => _client.get(key: key);
 
   @override
-  Future<void> set({required String key, required DateTime value, Duration? ttl}) async {
+  Future<void> set({required String key, required Object value, required DateTime expiry}) async {
     final now = DateTime.timestamp();
-
-    await _client.set(
-      key: key,
-      value: value.toIso8601String(),
-      ttl: ttl ?? now.add(const Duration(days: 7)).difference(now),
-    );
+    await _client.set(key: key, value: json.encode(value), ttl: now.difference(expiry));
   }
 
   Future<void> store(String key, String value) async {

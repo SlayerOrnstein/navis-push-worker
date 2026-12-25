@@ -17,6 +17,6 @@ class SentientOutpostHandler extends MessageHandler {
     final message = SentientMessage(outpost);
 
     await send(message.topic, message.notification);
-    await cache.set(key: outpost.id, value: outpost.activation);
+    await cache.set(key: outpost.id, value: outpost.toMap(), expiry: outpost.expiry);
   }
 }

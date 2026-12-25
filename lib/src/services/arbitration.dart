@@ -9,7 +9,7 @@ import 'package:warframe_worldstate_data/warframe_worldstate_data.dart';
 typedef _ArbitrationSchedule = ({DateTime activation, String key});
 
 Future<void> setupArbitrationTimers(FirebaseMessenger messenger, RedisIdCache cache) async {
-  var arbitrations = await cache.get('arby');
+  var arbitrations = await cache.get('arby') as String?;
   if (arbitrations == null) {
     final res = await http.get(Uri.parse('https://browse.wf/arbys.txt'));
     await cache.store('arby', res.body);

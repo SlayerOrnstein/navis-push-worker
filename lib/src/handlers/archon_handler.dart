@@ -17,6 +17,6 @@ class ArchonHandler extends MessageHandler {
     final archonMessage = ArchonMessage(archon);
 
     await send(archonMessage.topic, archonMessage.notification);
-    await cache.set(key: archon.id, value: archon.activation);
+    await cache.set(key: archon.id, value: archon.toMap(), expiry: archon.expiry);
   }
 }

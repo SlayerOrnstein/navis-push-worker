@@ -32,7 +32,11 @@ class Invasionhandler extends MessageHandler {
         }
       }
 
-      await cache.set(key: invasion.id, value: invasion.activation);
+      await cache.set(
+        key: invasion.id,
+        value: invasion.toMap(),
+        expiry: invasion.expiry ?? invasion.activation.add(const Duration(days: 7)),
+      );
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -17,8 +18,8 @@ class MockIdCache extends Mock implements IdCache {
   }
 
   @override
-  void set({required String key, required DateTime value, Duration? ttl}) {
-    _cache[key] = value.toIso8601String();
+  void set({required String key, required Object value, required DateTime expiry}) {
+    _cache[key] = json.encode(value);
   }
 }
 

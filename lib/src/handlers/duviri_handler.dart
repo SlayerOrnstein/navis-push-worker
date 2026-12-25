@@ -17,6 +17,6 @@ class DuviriHandler extends MessageHandler {
     final message = DuviriMessage(duviriCycle);
 
     await send(message.topic, message.notification);
-    await cache.set(key: duviriCycle.id, value: duviriCycle.activation);
+    await cache.set(key: duviriCycle.id, value: duviriCycle.toMap(), expiry: duviriCycle.expiry);
   }
 }

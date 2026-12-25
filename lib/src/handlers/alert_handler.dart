@@ -24,7 +24,7 @@ class AlertHandler extends MessageHandler {
       }
 
       await send(message.topic, message.notification);
-      await cache.set(key: alert.id, value: alert.activation);
+      await cache.set(key: alert.id, value: alert.toMap(), expiry: alert.expiry);
     }
   }
 }

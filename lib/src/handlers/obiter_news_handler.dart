@@ -20,9 +20,9 @@ class OrbiterNewsHandler extends MessageHandler {
       await send(message.topic, message.notification);
       await cache.set(
         key: news.id,
-        value: news.date,
+        value: news.toMap(),
         // News don't expire the same way that other objects do
-        ttl: const Duration(days: 186),
+        expiry: news.date.add(const Duration(days: 186)),
       );
     }
   }

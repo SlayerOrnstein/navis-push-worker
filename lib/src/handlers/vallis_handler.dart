@@ -17,6 +17,6 @@ class VallisHandler extends MessageHandler {
     final message = VallisMessage(vallis);
 
     await send(message.topic, message.notification);
-    await cache.set(key: vallis.id, value: vallis.activation);
+    await cache.set(key: vallis.id, value: vallis.toMap(), expiry: vallis.expiry);
   }
 }

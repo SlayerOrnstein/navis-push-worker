@@ -27,7 +27,7 @@ class BaroHandler extends MessageHandler {
       final message = BaroMessage(trader);
 
       await send(message.topic, message.notification, 'ic_notification_baro');
-      await cache.set(key: digest, value: trader.activation);
+      await cache.set(key: digest, value: trader.toMap(), expiry: trader.expiry);
     }
   }
 }

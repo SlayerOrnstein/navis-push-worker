@@ -17,6 +17,6 @@ class SortieHandler extends MessageHandler {
     final message = SortieMessage(sortie);
 
     await send(message.topic, message.notification);
-    await cache.set(key: sortie.id, value: sortie.activation);
+    await cache.set(key: sortie.id, value: sortie.toMap(), expiry: sortie.expiry);
   }
 }
