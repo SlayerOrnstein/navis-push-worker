@@ -1,4 +1,4 @@
-FROM dart:3.14.2-sdk AS build
+FROM dart:3.14.5-sdk AS build
 
 # Resolve app dependencies.
 WORKDIR /app
